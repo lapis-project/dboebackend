@@ -189,20 +189,27 @@ def node_to_json(node: ET.Element, limit_to: str | None = None) -> dict:
     Args:
         node: The XML element to convert.
         limit_to: An XPath expression evaluated relative to ``node``. When
-            omitted, only its direct children are included.
+            set, matching nodes provide the text and child fields. When
+            omitted, the full node provides the text and direct children are
+            included.
 
     Returns:
         A dictionary containing the node's text and attributes, plus the
         selected children grouped by tag and attributes.
     """
-    item = {"text": serialize_mixed_content(node)}
-    for attr_name, attr_value in node.attrib.items():
-        item[attr_name.split("}")[-1]] = attr_value
     children = (
         node.xpath(limit_to, namespaces={"tei": "http://www.tei-c.org/ns/1.0"})
         if limit_to is not None
         else node
     )
+    text = (
+        " ".join(serialize_mixed_content(child) for child in children)
+        if limit_to is not None
+        else serialize_mixed_content(node)
+    )
+    item = {"text": text}
+    for attr_name, attr_value in node.attrib.items():
+        item[attr_name.split("}")[-1]] = attr_value
     for child in children:
         tag_name = child.tag.split("}")[-1]
         if child.attrib:
