@@ -1116,7 +1116,7 @@ class Beleg(models.Model):
         kregion = set()
         orig_orte = list()
         for x in self.belegsigle_set.all():
-            siglen.add(x.sigle.sigle)
+            siglen.add(f"{x.sigle.sigle} ›{x.corresp}‹")
             try:
                 bundeslaender.add(getattr(x.sigle, "bl"))
             except AttributeError:
