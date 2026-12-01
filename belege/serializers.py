@@ -56,6 +56,11 @@ class VerweisLemmaField(serializers.JSONField):
     """JSONField whose OpenAPI schema mirrors the model's REF_SCHEMA."""
 
 
+@extend_schema_field(VERWEIS_SCHEMA)
+class UsgNodeField(serializers.JSONField):
+    """JSONField whose OpenAPI schema mirrors the model's USG_SCHEMA."""
+
+
 class BelegSerializer(PopulateLabelMixin, serializers.HyperlinkedModelSerializer):
     url = serializers.HyperlinkedIdentityField(
         view_name="belege-elastic-search-detail", read_only=True
@@ -103,6 +108,7 @@ class BelegSerializer(PopulateLabelMixin, serializers.HyperlinkedModelSerializer
     xr = XrNodeField(required=False, allow_null=True)
     ref = RefNodeField(required=False, allow_null=True)
     verweislemma = RefNodeField(required=False, allow_null=True)
+    ort_star = UsgNodeField(required=False, allow_null=True)
 
     class Meta:
         model = Beleg
@@ -134,6 +140,7 @@ class BelegSerializer(PopulateLabelMixin, serializers.HyperlinkedModelSerializer
             "place_qu",
             "place_qdb",
             "figure",
+            "ort_star",
         ]
 
     def get_fields(self):

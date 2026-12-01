@@ -167,6 +167,20 @@ RE_SCHEMA = {
     },
 }
 
+USG_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {"type": "string"},
+            "corresp": {"type": "string"},
+            "type": {"type": "string"},
+            "placeName": {"type": "string"},
+        },
+        "additionalProperties": True,
+    },
+}
+
 
 def set_extra(self, **kwargs):
     self.extra = kwargs
@@ -797,6 +811,13 @@ class Beleg(models.Model):
         verbose_name="Bilddatei",
         help_text="stores ./tei:figure/tei:note",
     ).set_extra(xpath="./tei:figure/tei:note", node_type="list")
+    place = JSONField(
+        blank=True,
+        null=True,
+        verbose_name="tei:usg (ohne Sigle)",
+        help_text="tei:usg (ohne Sigle)",
+        schema=USG_SCHEMA,
+    ).set_extra(xml_element="./tei:usg[@corresp and not(./tei:listPlace)]")
 
     objects = BelegManager()
 
@@ -1258,6 +1279,11 @@ class Beleg(models.Model):
 
         for i, x in enumerate(self.zitierweise, start=1):
             ret[f"zw{i}"] = [x]
+
+        ret["ort_star"] = []
+        if self.place:
+            for x in self.place:
+                ret["ort_star"].append(f"{x['text']} ›{x['corresp']}‹")
         return ret
 
     def sanitize_representation(self):
