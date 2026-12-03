@@ -1199,7 +1199,12 @@ class Beleg(models.Model):
             ):  # "KT/LT1" : $e/tei:cit[@type = "kontext"][@corresp = "this:LT1"]/tei:quote[1],
                 cur_lt = x.corresp.split(":")[-1]
                 key = f"kt_{cur_lt.lower()}"
-                ret[key] = value
+                ret[key] = f"{value} ›{x.corresp}‹"
+            else:
+                ret[f"kt{x.number}"] = [value]
+                ret[f"kt{x.number}"].append(
+                    f"≈{normalize_diacritics(value)['normalized_text']}"
+                )
             if x.definition_node:
                 for y in x.definition_node:
                     corresp = f"{y.get('corresp')}" or ""
@@ -1211,10 +1216,7 @@ class Beleg(models.Model):
                         return_value = f"{y['text']} ›KT{x.number}‹"
                         return_value = annotate_text(return_value, y.get("pRef"))
                         ret["bd_kt_star"].append(return_value)
-            ret[f"kt{x.number}"] = [value]
-            ret[f"kt{x.number}"].append(
-                f"≈{normalize_diacritics(value)['normalized_text']}"
-            )
+
             if x.note:
                 for y in x.note:
                     resp = y.get("resp") or ""
