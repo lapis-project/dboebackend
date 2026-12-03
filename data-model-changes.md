@@ -2,6 +2,13 @@
 
 ## class Beleg
 
+### kt{nr} no longer exposed if it as kt_lt
+* see https://github.com/lapis-project/dboebackend/issues/277
+
+### [adds field Beleg.place](https://github.com/lapis-project/dboebackend/pull/276)
+
+* Beleg_place (JSONField), serialized as `"ort_star"`, captures all `tei:usg[not(start-with(@corrsp, 'this:Q'))]`
+
 ### [adds field "Beleg.quelle_paragraph"](https://github.com/lapis-project/dboebackend/commit/ef0eea22bb4df3ecf5d26c83c4b65d9ae382c63a)
 
 * `Beleg.quelle_paragraph`, serialized as `"paragraph"`
