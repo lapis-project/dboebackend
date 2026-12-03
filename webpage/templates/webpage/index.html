@@ -9,15 +9,15 @@
         <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
             <a href="{% url 'swagger-ui' %}" class="btn btn-primary btn-lg px-4 gap-3">API-DOCS</a>
             <a href="/api/" class="btn btn-outline-secondary btn-lg px-4">API-Endpoints</a>
-            <a href="{% url 'belege:beleg-detail' pk='d144_153_qdbn-d16e129' %}"
-                class="btn btn-outline-secondary btn-lg px-4">Sample TEI</a>
+            <!-- <a href="{% url 'belege:beleg-detail' pk='aaa-test-001-d167_qdb-d1e21348' %}"
+                class="btn btn-outline-secondary btn-lg px-4">Sample TEI</a> -->
             <a href="{% url 'dboe_query_by_id' dboe_id='d144_153_qdbn-d16e129' %}?format=json"
                 class="btn btn-outline-secondary btn-lg px-4">Elasticsearch</a>
-            <a href="{% url 'belege-elastic-search-detail' pk='d144_153_qdbn-d16e129' %}?format=json"
+            <a href="{% url 'belege-elastic-search-detail' pk='aaa-test-001-d167_qdb-d1e21348' %}?format=json"
                 class="btn btn-outline-secondary btn-lg px-4">ES via Django</a>
-            <a href="https://dboe-data.acdh-dev.oeaw.ac.at/restvle/dicts/_qdb-TEI-02/entries/d144_153_qdbn-d16e129"
+            <a href="https://dboe-data.acdh-dev.oeaw.ac.at/restvle/dicts/_qdb-TEI-02/entries/aaa-test-001-d167_qdb-d1e21348"
                 class="btn btn-outline-secondary btn-lg px-4">BaseX</a>
-            <a href="/api/belege/?ids=b120_qdbn-d16e2,b120_qdbn-d16e30&format=json"
+            <a href="/api/belege-elastic-search/?ids=aaa-test-001-d167_qdb-d1e21348,d144_153_qdbn-d16e1005&format=json"
                 class="btn btn-outline-secondary btn-lg px-4">Belege by IDs</a>
         </div>
     </div>
