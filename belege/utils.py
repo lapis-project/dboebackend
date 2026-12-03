@@ -178,7 +178,7 @@ def populate_fields_from_xml(doc, current_class):
             xpath_expr = field.extra["xml_element"]
             items = []
             for node in doc.any_xpath(xpath_expr):
-                items.append(node_to_json(node))
+                items.append(node_to_json(node, limit_to=field.extra.get("limit_to")))
             if items:
                 setattr(current_class, field.name, items)
 

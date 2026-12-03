@@ -817,7 +817,10 @@ class Beleg(models.Model):
         verbose_name="tei:usg (ohne Sigle)",
         help_text="tei:usg (ohne Sigle)",
         schema=USG_SCHEMA,
-    ).set_extra(xml_element="./tei:usg[@corresp and not(./tei:listPlace)]")
+    ).set_extra(
+        xml_element="./tei:usg[not(starts-with(@corresp, 'this:Q'))]",
+        limit_to="./tei:placeName[1]",
+    )
 
     objects = BelegManager()
 
