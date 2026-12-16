@@ -9,7 +9,7 @@ from belege.models import Beleg
 
 
 class Command(BaseCommand):
-    help = "imports places"
+    help = "imports years"
 
     def handle(self, *args, **options):
         with open(os.path.join("data", "years.json"), "r", encoding="utf-8") as fp:
