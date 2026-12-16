@@ -17,12 +17,7 @@ The project uses [uv](https://docs.astral.sh/uv/).
 
 - clone the repo
 - create a PostgreSQL database `dboebackend`
-- provide database credentials e.g. via
-
-```shell
-DATABASE_URL=postgres://dboeannotation:dboeannotation@localhost:5432/dboeannotation
-```
-
+- provide database credentials via env variabel, see [.env](.env)
 - run the usual django-commands
 
 ```shell
@@ -30,19 +25,76 @@ uv run manage.py migrate
 uv run manage.py runserver
 ```
 
-### data import
+## data import
 
-In case you have access to the DBOE-TEI/XML files you can populate the database by adapting [belege/management/commands/import.py](belege/management/commands/import.py) and running
+### database
+
+get a current db-dump from dboe-annotation production instance
+
+```bash
+pg_dump -d dboeannotation_prod -h localhost -p 5433 -U  dboeannotation_prod -c -f dboeannotation_prod_dump.sql
+psql -U postgres -d dboeannotation_prod < dboeannotation_prod_dump.sql
+```
+
+rename dboeannotation_prod to dboebackend
+apply migrations `uv run manage.py migrate`
+
+### XML-Files
+
+clone `https://github.com/lapis-project/dboe2arche`
+adapt path in [belege/management/commands/import_xml_files.py](belege/management/commands/import_xml_files.py)
+run `uv run manage.py import_xml_files`
+
+### Import Belege
+
+Iterate through XML files and create Belege objects for all `.//tei:entry` nodes. Since we deal with 2.4 Mio entries, this takes several hours on the server
 
 ```shell
 uv run manage.py import
 ```
 
-After this is done, run
+or to e.g. import only Belege from specific XML files, run
 
 ```shell
-uv run manage.py update
+uv run manage.py import --starts_with dk4
 ```
+
+#### Link Belege with facs
+
+before this, maybe update the [facs.json](https://github.com/lapis-project/dboe2arche/blob/main/facs.json) by running [facs.py](https://github.com/lapis-project/dboe2arche/blob/main/src/facs.py)
+
+```bash
+uv run manage.py import_facs.py
+```
+
+### Import Siglen
+
+To populate the siglen table run
+
+```bash
+uv run manage.py import_places
+```
+
+Next link Belege with Siglen by running
+
+```bash
+uv run manage.py link_places
+```
+
+### Collection and Tags
+
+This steps links Collection and Tag objects to Belege
+
+```bash
+uv run manage.py collection_migration
+uv run manage.py tag_migration
+```
+
+This should basically it. Easy peasy.
+
+## Opensearch
+
+[this needs to be checked if this still works]
 
 populates OpenSearch index (and dump data as json) (default batch-size is 5000)
 
@@ -67,10 +119,6 @@ definition = models.TextField(
     blank=True, null=True, verbose_name="definition"
 ).set_extra(xpath="./tei:def", node_type="text")
 ```
-
-### customized save methods for some classes
-
-The classes `Belege` and `Citation` have customized save methods. On save, given some parameters are set, information from the XMLField are extracted and saved in their respective fields.
 
 ## Docker
 
