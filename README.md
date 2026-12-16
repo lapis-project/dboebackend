@@ -36,7 +36,7 @@ pg_dump -d dboeannotation_prod -h localhost -p 5433 -U  dboeannotation_prod -c -
 psql -U postgres -d dboeannotation_prod < dboeannotation_prod_dump.sql
 ```
 
-rename dboeannotation_prod to dboebackend
+rename dboeannotation_prod to dboebackend (as well as the schema)
 apply migrations `uv run manage.py migrate`
 
 ### XML-Files
