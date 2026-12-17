@@ -10,6 +10,8 @@ from django.db.models import (
 )
 from django.db.models.functions import Coalesce
 from django_filters.widgets import CSVWidget
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema_field
 
 from .models import Annotation, Category, Collection, Edit_of_article, Lemma, Tag
 
@@ -99,6 +101,7 @@ class CollectionFilter(django_filters.rest_framework.FilterSet):
             "lemma_id": ["exact", "isnull"],
         }
 
+    @extend_schema_field(OpenApiTypes.STR)
     def filter_categories(self, queryset, name, value):
         if value:
             queryset = queryset.filter(category__name__in=value)
