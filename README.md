@@ -53,7 +53,7 @@ Iterate through XML files and create Belege objects for all `.//tei:entry` nodes
 uv run manage.py import
 ```
 
-or to e.g. import only Belege from specific XML files, run
+or to import only Belege from specific XML files, run
 
 ```shell
 uv run manage.py import --starts_with dk4
@@ -79,6 +79,12 @@ Next link Belege with Siglen by running
 
 ```bash
 uv run manage.py link_places
+```
+
+or to link only Belege from specific XML files, run
+
+```shell
+uv run manage.py import --starts_with dk4
 ```
 
 ### Collection and Tags
