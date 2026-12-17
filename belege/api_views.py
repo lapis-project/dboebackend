@@ -15,6 +15,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from belege.api_utils import get_filterset_for_model
+from belege.diacrit_lookup import DIACRIT_LOOKUP
 from belege.models import (
     PERIOD_CHOICES,
     POS_CHOICES,
@@ -51,6 +52,15 @@ from belege.serializers import (
 @api_view(["get"])
 def get_pos_tags(request):
     data = [{"label": x[1], "value": x[0]} for x in POS_CHOICES]
+    return JsonResponse(data, safe=False)
+
+
+@extend_schema(
+    responses={200: {"type": "object", "additionalProperties": {"type": "string"}}}
+)
+@api_view(["get"])
+def glyph_lookup(request) -> JsonResponse:
+    data = DIACRIT_LOOKUP
     return JsonResponse(data, safe=False)
 
 

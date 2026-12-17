@@ -1,8 +1,11 @@
 from django.contrib.auth.models import User
-from django.test import Client, TestCase
+from django.test import Client, SimpleTestCase, TestCase
 from django.urls import get_resolver
+from drf_spectacular.generators import SchemaGenerator
+from rest_framework.test import APIRequestFactory
 
 from belege import api_views as belege_api_views
+from belege.diacrit_lookup import DIACRIT_LOOKUP
 from belege.models import Annotation, Beleg, Citation
 from belege.utils import annotate_text
 from dboeannotation.urls import router
@@ -10,6 +13,22 @@ from dboeannotation.urls import router
 client = Client()
 
 USER = {"username": "testuser", "password": "somepassword"}
+
+
+class GlyphLookupTestCase(SimpleTestCase):
+    def test_lookup_and_schema(self):
+        response = belege_api_views.glyph_lookup(APIRequestFactory().get("/"))
+        self.assertEqual(response.status_code, 200)
+        self.assertJSONEqual(response.content, DIACRIT_LOOKUP)
+
+        schema = SchemaGenerator().get_schema(request=None, public=True)
+        response_schema = schema["paths"]["/api/glyph-lookup/"]["get"]["responses"][
+            "200"
+        ]["content"]["application/json"]["schema"]
+        self.assertEqual(
+            response_schema,
+            {"type": "object", "additionalProperties": {"type": "string"}},
+        )
 
 
 class BelegTestCase(TestCase):

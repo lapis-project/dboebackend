@@ -62,6 +62,7 @@ urlpatterns = [
     path("api/dboe-query/", api_views.dboe_query),
     path("api/get-pos-tags/", belege_api_views.get_pos_tags),
     path("api/get-periods/", belege_api_views.get_periods),
+    path("api/glyph-lookup/", belege_api_views.glyph_lookup),
     path("api/show-original-xml/<str:dboe_id>", belege_api_views.show_original_xml),
     path("api/show-tustep/<str:dboe_id>", belege_api_views.show_tustep),
     path(
