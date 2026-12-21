@@ -796,7 +796,6 @@ dependencies = [
     { name = "djangorestframework" },
     { name = "drf-spectacular" },
     { name = "elasticsearch" },
-    { name = "elasticsearch-dsl" },
     { name = "gunicorn" },
     { name = "opensearch-py" },
     { name = "pandas" },
@@ -833,7 +832,6 @@ requires-dist = [
     { name = "djangorestframework", specifier = ">=3.16.0" },
     { name = "drf-spectacular", specifier = ">=0.28.0" },
     { name = "elasticsearch", specifier = "==5.5.3" },
-    { name = "elasticsearch-dsl", specifier = ">=0.0.9" },
     { name = "gunicorn", specifier = ">=23.0.0" },
     { name = "opensearch-py", specifier = ">=3.0.0" },
     { name = "pandas", specifier = ">=2.3.0" },
@@ -1051,20 +1049,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/f9/44/acff7f185ce07c2bbd3eccc4259ce48b37e3226fdbcc1bcc703959c3cf10/elasticsearch-5.5.3.tar.gz", hash = "sha256:ae91b089f2f2b5b3daa04297949e5f805ab12d187218cb587273f472656fd250", size = 65559, upload-time = "2018-06-22T16:45:56.89Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ba/9a/518b2638dcc762dcb627384701395e24caabd8bef4d9f76574b6707bbbe6/elasticsearch-5.5.3-py2.py3-none-any.whl", hash = "sha256:658380fd60bdaf746fef12958f0abc49063218ce93ee1ae4ca1fe6291c896433", size = 119268, upload-time = "2018-06-22T16:46:20.058Z" },
-]
-
-[[package]]
-name = "elasticsearch-dsl"
-version = "5.4.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "elasticsearch" },
-    { name = "python-dateutil" },
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/57/be/cb51c153415f6fbb40f55cc4d4d8b426199ea9afceed047b7ecc369a012c/elasticsearch-dsl-5.4.0.tar.gz", hash = "sha256:cbef6467085d7debc870bc450d996c7ba5b8822eb86a6033bba09134ffb01ba8", size = 40426, upload-time = "2017-12-06T15:05:21.294Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/e0/51bd2b3310499bbc06ee7f43cb0e8ea1c91f8f595912bcb08bb3208c0aa0/elasticsearch_dsl-5.4.0-py2.py3-none-any.whl", hash = "sha256:197246ddd556b4b7d2738dfa9e4831068c9b5cb21706f6aca035136d42849109", size = 46372, upload-time = "2017-12-06T15:05:23.072Z" },
 ]
 
 [[package]]

@@ -1,5 +1,4 @@
 from copy import deepcopy
-from typing import Dict
 
 from django.conf import settings
 from django.contrib.auth.models import User
@@ -9,7 +8,6 @@ from django.db.models import Count, Prefetch
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from elasticsearch import Elasticsearch
-from elasticsearch_dsl import Q, Search
 from rest_framework import filters, pagination, status, viewsets
 from rest_framework.authtoken.models import Token
 from rest_framework.authtoken.views import ObtainAuthToken
@@ -68,7 +66,7 @@ class DjangoObjectPermissionsOrAnonReadOnly(DjangoObjectPermissions):
 
 class CustomObtainAuthToken(ObtainAuthToken):
     def post(self, request, *args, **kwargs):
-        response = super(CustomObtainAuthToken, self).post(request, *args, **kwargs)
+        response = super().post(request, *args, **kwargs)
         token = Token.objects.get(key=response.data["token"])
         return Response({"token": token.key, "id": token.user_id})
 
@@ -323,7 +321,7 @@ class Es_documentViewSet(viewsets.ModelViewSet):
                 )
         else:
             return Response(
-                {"detail": f"Allowed properties are {str(allowed_props)}"},
+                {"detail": f"Allowed properties are {allowed_props!s}"},
                 status=status.HTTP_409_CONFLICT,
             )
 
@@ -414,6 +412,13 @@ class AnnotationViewSet(viewsets.ModelViewSet):
         return response
 
 
+def _search_dboe(query, fields):
+    client = Elasticsearch(settings.ES_DBOE)
+    body = {"query": {"multi_match": {"query": query, "fields": fields}}}
+    count = client.count(index="dboe", body=body)["count"]
+    return client.search(index="dboe", body={**body, "from": 0, "size": count})
+
+
 @extend_schema(responses={200: {}})
 @api_view()
 def dboe_query(request):
@@ -422,14 +427,9 @@ def dboe_query(request):
     the query matches all fields
 
     """
-    client = Elasticsearch(settings.ES_DBOE)
     q = request.GET.get("q")
     if q:
-        my_query = Q("multi_match", query=q, fields=["*"])
-        search = Search(using=client, index="dboe").query(my_query)
-        count = search.count()
-        results = search[0:count].execute()
-        results = results.to_dict()
+        results = _search_dboe(q, ["*"])
     else:
         results = None
     return Response({"results": results})
@@ -453,14 +453,7 @@ def dboe_query_by_id(request, dboe_id):
     Search elastic search index by dboe-id
 
     """
-    client = Elasticsearch(settings.ES_DBOE)
-
-    my_query = Q("multi_match", query=dboe_id, fields=["_id"])
-    search = Search(using=client, index="dboe").query(my_query)
-    count = search.count()
-    results = search[0:count].execute()
-    results = results.to_dict()
-
+    results = _search_dboe(dboe_id, ["_id"])
     return Response({"results": results["hits"]["hits"][0]["_source"]})
 
 
@@ -469,7 +462,7 @@ def dboe_query_by_id(request, dboe_id):
 #################################################################
 
 
-@extend_schema(responses={200: Dict[str, str]})
+@extend_schema(responses={200: dict[str, str]})
 @api_view(["GET"])
 def project_info(request):
     """
